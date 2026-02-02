@@ -30,6 +30,8 @@ class UpdateDegreeRequest extends FormRequest
                 Rule::unique('degrees', 'name')->ignore($this->degree->id)
             ],
             'active_status' => ['nullable', 'boolean'],
+            'specializations' => ['nullable', 'array'],
+            'specializations.*' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

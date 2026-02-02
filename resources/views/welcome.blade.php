@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SMILE LMS - Learning Management System</title>
+    <title> Smile Learning Platform - Learning Management System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -648,7 +648,7 @@
         <div class="navbar-content">
             <div class="logo">
                 <span class="logo-icon">📚</span>
-                <a href="{{ url('/') }}"><span>SMILE LMS</span></a>
+                <a href="{{ url('/') }}"><span> Smile Learning Platform</span></a>
             </div>
             <ul class="nav-links">
                 <li><a href="#features">Features</a></li>
@@ -668,7 +668,7 @@
     <div class="hero">
         <div class="hero-content">
             <h1>Transform Learning Excellence</h1>
-            <p class="subtitle">Experience the future of education with SMILE LMS. Empower students and educators with intuitive, AI-powered tools for seamless and engaging learning journeys.</p>
+            <p class="subtitle">Experience the future of education with  Smile Learning Platform. Empower students and educators with intuitive, AI-powered tools for seamless and engaging learning journeys.</p>
 
             <div class="hero-buttons">
                 @auth

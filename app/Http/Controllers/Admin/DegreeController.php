@@ -32,19 +32,30 @@ class DegreeController extends Controller
     public function store(StoreDegreeRequest $request)
     {
         $validated = $request->validated();
-        $validated['created_by'] = auth()->id();
-        // active_status default is handling in database or we can force it here if needed, 
-        // but request validation says nullable boolean, so we should check.
-        // If checkbox is unchecked, it might not send anything, so we handle that.
-        $validated['active_status'] = $request->has('active_status');
+        
+        \Illuminate\Support\Facades\DB::transaction(function () use ($validated, $request) {
+            $degree = Degree::create([
+                'name' => $validated['name'],
+                'active_status' => $request->has('active_status'),
+                'created_by' => auth()->id(),
+            ]);
 
-        Degree::create($validated);
+            if (!empty($validated['specializations'])) {
+                foreach ($validated['specializations'] as $specName) {
+                    if (empty(trim($specName))) continue;
+                    $degree->specializations()->create([
+                        'name' => trim($specName),
+                        'created_by' => auth()->id(),
+                    ]);
+                }
+            }
+        });
 
         return redirect()
             ->route('degrees.index')
             ->withToast([
                 'type' => 'success',
-                'message' => 'Degree created successfully!',
+                'message' => 'Degree and specializations created successfully!',
             ]);
     }
 
@@ -62,16 +73,35 @@ class DegreeController extends Controller
     public function update(UpdateDegreeRequest $request, Degree $degree)
     {
         $validated = $request->validated();
-        $validated['updated_by'] = auth()->id();
-        $validated['active_status'] = $request->has('active_status');
+        
+        \Illuminate\Support\Facades\DB::transaction(function () use ($validated, $request, $degree) {
+            $degree->update([
+                'name' => $validated['name'],
+                'active_status' => $request->has('active_status'),
+                'updated_by' => auth()->id(),
+            ]);
 
-        $degree->update($validated);
+            // Simple approach: sync specializations by deleting and recreating
+            // In a production app, you might want to preserve IDs for existing ones
+            $degree->specializations()->delete();
+
+            if (!empty($validated['specializations'])) {
+                foreach ($validated['specializations'] as $specName) {
+                    if (empty(trim($specName))) continue;
+                    $degree->specializations()->create([
+                        'name' => trim($specName),
+                        'created_by' => auth()->id(),
+                        'updated_by' => auth()->id(),
+                    ]);
+                }
+            }
+        });
 
         return redirect()
             ->route('degrees.index')
             ->withToast([
                 'type' => 'success',
-                'message' => 'Degree updated successfully!',
+                'message' => 'Degree and specializations updated successfully!',
             ]);
     }
 

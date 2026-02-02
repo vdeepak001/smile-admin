@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ isset($title) ? (is_string($title) ? $title : strip_tags($title)) . ' - ' . config('app.name', 'SMILE LMS') : (isset($header) ? strip_tags($header) . ' - ' . config('app.name', 'SMILE LMS') : config('app.name', 'SMILE LMS')) }}</title>
+    <title>{{ isset($title) ? (is_string($title) ? $title : strip_tags($title)) . ' - ' . config('app.name', ' Smile Learning Platform') : (isset($header) ? strip_tags($header) . ' - ' . config('app.name', ' Smile Learning Platform') : config('app.name', ' Smile Learning Platform')) }}</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">

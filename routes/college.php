@@ -23,5 +23,10 @@ Route::prefix('college')->middleware(['auth', 'role:college'])->group(function (
     Route::get('/course-reports', function () {
         return view('college.course-reports.index');
     })->name('college.course-reports.index');
+
+    // College Allocated Courses
+    Route::get('/courses', function () {
+        return view('college.courses.index');
+    })->name('college.courses.index');
 });
 

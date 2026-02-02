@@ -24,6 +24,8 @@ class StoreDegreeRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255', 'unique:degrees,name'],
             'active_status' => ['nullable', 'boolean'],
+            'specializations' => ['nullable', 'array'],
+            'specializations.*' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

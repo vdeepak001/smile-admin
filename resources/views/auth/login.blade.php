@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SMILE LMS - Login</title>
+    <title> Smile Learning Platform - Login</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
 
@@ -289,7 +289,7 @@
             <!-- Left Side - Branding -->
             <div class="login-left">
                 <div class="login-logo">📚</div>
-                <h2>Welcome to SMILE LMS</h2>
+                <h2>Welcome to  Smile Learning Platform</h2>
                 <p>Transform your educational journey with our comprehensive learning management system</p>
 
                 <div class="login-features">

@@ -60,13 +60,13 @@ class Index extends Component
 
     public function viewDegree($degreeId)
     {
-        $this->selectedDegree = Degree::with(['createdBy', 'updatedBy'])->findOrFail($degreeId);
+        $this->selectedDegree = Degree::with(['createdBy', 'updatedBy', 'specializations'])->findOrFail($degreeId);
         $this->dispatch('open-modal', 'view-degree-detail');
     }
 
     public function render()
     {
-        $query = Degree::query();
+        $query = Degree::with('specializations');
 
         // Apply search
         if ($this->search) {

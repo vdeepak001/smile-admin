@@ -35,4 +35,9 @@ class Degree extends Model
     {
         return $this->hasMany(Student::class);
     }
+
+    public function specializations()
+    {
+        return $this->hasMany(Specialization::class);
+    }
 }
