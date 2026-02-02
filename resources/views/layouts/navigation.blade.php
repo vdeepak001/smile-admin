@@ -84,7 +84,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ $dashboardUrl }}" class="nav-logo">
-                        📚 SMILE LMS
+                        📚  Smile Learning Platform
                     </a>
                 </div>
 

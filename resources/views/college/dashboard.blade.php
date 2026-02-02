@@ -91,7 +91,7 @@
                 </div>
 
                 <!-- Course Assign -->
-                <a href="#" class="block group">
+                <a href="{{ route('college.courses.index') }}" class="block group">
                     <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-lg p-4 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-1">
                         <div class="flex items-center justify-between text-white">
                             <div>
@@ -110,10 +110,10 @@
                             </div>
                         </div>
                         <div class="mt-3 flex items-center text-white text-xs font-semibold group-hover:translate-x-1 transition-transform">
-                            <!-- Manage Courses -->
-                            <!-- <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            View All Courses
+                            <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                            </svg> -->
+                            </svg>
                         </div>
                     </div>
                 </a>

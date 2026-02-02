@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'SMILE LMS') }}</title>
+    <title>{{ config('app.name', ' Smile Learning Platform') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -94,7 +94,7 @@
     <div class="guest-container">
         <div class="guest-card">
             <div class="guest-logo">📚</div>
-            <h1 class="guest-title">SMILE LMS</h1>
+            <h1 class="guest-title"> Smile Learning Platform</h1>
             <p class="guest-subtitle">Learning Management System</p>
 
             {{ $slot }}

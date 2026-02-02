@@ -83,6 +83,14 @@
                                     </th>
                                     <th scope="col"
                                         class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Degree ID
+                                    </th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Specializations
+                                    </th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                         Created At
                                     </th>
                                     <th scope="col"
@@ -104,6 +112,20 @@
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <div class="text-sm font-medium text-gray-900">
                                                 {{ $degree->name }}
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded inline-block">
+                                                {{ $degree->id }}
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="text-sm text-gray-900 line-clamp-2" title="{{ $degree->specializations->pluck('name')->implode(', ') }}">
+                                                @if($degree->specializations->isNotEmpty())
+                                                    {{ $degree->specializations->pluck('name')->implode(', ') }}
+                                                @else
+                                                    <span class="text-gray-400">No specializations</span>
+                                                @endif
                                             </div>
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
@@ -213,6 +235,19 @@
                             </div>
                         </div>
                     </div>
+
+                    @if($selectedDegree->specializations->isNotEmpty())
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">Specializations</h3>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach($selectedDegree->specializations as $spec)
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200">
+                                        {{ $spec->name }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
 
                     <!-- Meta Info -->
                     <div class="border-t border-gray-100 pt-4 text-xs text-gray-500 flex justify-between">
